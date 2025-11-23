@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Permanent+Marker&family=Roboto+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+  </head>
+  <body>
+ 
+    <main class="hero-section">
+      <div class="image-container">
+        <div class="hero-img"></div>
+        <div class="gradient-overlay"></div>
+      </div>
+
+      <div class="badge-container">
+        <div class="badge">
+          <div class="circle-text">
+            <p id="curved-text">CREATIVE DIRECTOR • EST 2020 •</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="content">
+        <p>
+          Meet Andy, your new creative director and visual connoisseur. With a
+          background in commercial and photojournalistic photography, he’s a
+          multidisciplinary visual creator with a focus on film and
+          storytelling. From shooting weddings to founding two production
+          companies in the last 5 years.
+        </p>
+      </section>
+    </main>
+    <div class="tabs-container">
+      <div class="tabs-header">
+        <button class="tab-btn active" data-target="content-foryou">
+          For you
+        </button>
+        <button class="tab-btn" data-target="content-explore">
+          Collection
+        </button>
+      </div>
+
+      <div class="tabs-content-wrapper">
+        <div id="content-foryou" class="tab-content active">
+          <!-- MAIN FEED (Infinite Scroll) -->
+          <div id="photos" class="masonry-gallery"></div>
+        </div>
+
+        <div id="content-explore" class="tab-content">
+          <h1>User Collections</h1>
+
+          <!-- COLLECTIONS SECTION -->
+          <section id="digilens-section">
+            <!-- View 1: List of Collections -->
+            <div id="digilens-collections" class="digilens-container">
+              <!-- Collection cards injected by JS -->
+            </div>
+
+            <!-- View 2: Specific Collection Gallery (Hidden by default) -->
+            <div id="digilens-gallery-container" style="display: none">
+              <div class="gallery-header">
+                <h2 id="collection-title" style="margin-left: 10%">
+                  Collection Name
+                </h2>
+                <button id="backBtn" class="back-btn">Back</button>
+              </div>
+
+              <div id="digilens-gallery" class="masonry-gallery">
+                <!-- Collection photos injected by JS -->
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer-section">
+      <div class="footer-bg"></div>
+
+      <div class="footer-overlay"></div>
+
+      <div class="footer-content">
+        <a href="mailto:hello@andyhardy.co" class="footer-email"
+          >hello@andyhardy.co</a
+        >
+        <div class="footer-signature">
+          <p class="copyright">© 2025 Andrew Hardy</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- FULLSCREEN MODAL -->
+    <div id="imageModal" class="modal">
+      <span class="close-btn">&times;</span>
+      <span class="nav-btn prev">&#10094;</span>
+      <span class="nav-btn next">&#10095;</span>
+      <img id="modalImage" src="" alt="Full View" />
+      <div class="modal-credit"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

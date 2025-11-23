@@ -1,0 +1,666 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+body {
+background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+    
+  }
+/* GLOBAL — Hide scrollbar everywhere but keep scroll working */
+html, body, * {
+  scrollbar-width: none !important;     /* Firefox */
+  -ms-overflow-style: none !important;  /* Edge/IE */
+}
+
+*::-webkit-scrollbar {
+  display: none !important;             /* Chrome/Safari */
+}
+
+
+
+h1,
+h2 {
+  text-align: center;
+  margin: 20px 0;
+  font-weight: 600;
+}
+
+/* =========================================
+   2. COLLECTION LIST (The 3-Image Grid Cards)
+========================================= */
+.digilens-container { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); 
+  gap: 28px; 
+  padding: 30px 20px; 
+  max-width: 1600px; 
+ margin-left: 10%;
+ margin-right: 10%;
+  /* Center the cards on large screens */
+  justify-content: center;
+  justify-items: center;
+}
+
+/* Card */
+.collection-card { 
+  background: transparent; 
+  cursor: pointer; 
+  transition: transform 0.25s ease, box-shadow 0.25s ease; 
+  border-radius: 18px; 
+}
+
+.collection-card:hover { 
+  transform: translateY(-6px); 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+}
+
+/* Inner preview grid */
+.card-image-grid { 
+  display: grid; 
+  grid-template-columns: 2fr 1fr; 
+  grid-template-rows: 1fr 1fr; 
+  gap: 4px; 
+  height: 300px; 
+  border-radius: 18px; 
+  overflow: hidden; 
+  background: #000; 
+}
+
+.card-image-grid img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+}
+
+/* First image spans both rows */
+.card-image-grid img:first-child { 
+  grid-row: span 2; 
+}
+
+/* Text section */
+.collection-info { 
+  text-align: center; 
+  margin-top: 12px; 
+}
+
+.collection-info h3 { 
+  font-size: 20px; 
+  font-weight: 700; 
+  margin: 0 0 4px; 
+}
+
+.collection-info p { 
+  font-size: 15px; 
+  color: #777; 
+  margin: 0; 
+}
+
+/* =========================================
+   3. MASONRY GALLERY (Pinterest Waterfall)
+   Used for both #photos and #digilens-gallery
+========================================= */
+.masonry-gallery,
+.gallery {
+  column-count: 5;
+  column-gap: 16px;
+  max-width: 1400px;
+  margin-left: 10%;
+  margin-right: 10%;
+
+}
+
+.masonry-item,
+.photo-item {
+  position: relative;
+  break-inside: avoid; /* Prevents splitting across columns */
+  margin-bottom: 16px;
+  overflow: hidden;
+  cursor: zoom-in;
+  
+  background: #000; /* Placeholder color */
+}
+
+.masonry-item img,
+.photo-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Zoom Effect */
+.masonry-item:hover img,
+.photo-item:hover img {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   4. HOVER OVERLAY INFO
+========================================= */
+.item-info {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  color: #fff;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  pointer-events: none; /* Let clicks pass through to the image */
+}
+
+.masonry-item:hover .item-info,
+.photo-item:hover .item-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.info-row span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.material-symbols-rounded {
+  font-size: 16px;
+}
+
+/* =========================================
+   5. MODAL (Fullscreen View)
+========================================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  flex-direction: column;
+  backdrop-filter: blur(5px);
+}
+
+#modalImage {
+  max-width: 90%;
+  max-height: 80vh;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-credit {
+  margin-top: 15px;
+  color: #f6f6f6;
+  font-size: 16px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 32px;
+  cursor: pointer;
+  color: #e8e8e8;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 40px;
+  cursor: pointer;
+  color: #d6d6d6;
+  padding: 20px;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.nav-btn:hover {
+  opacity: 0.6;
+}
+
+.prev {
+  left: 20px;
+}
+.next {
+  right: 20px;
+}
+
+/* =========================================
+   6. RESPONSIVE BREAKPOINTS
+========================================= */
+
+/* Tablets (iPad / Small Laptops) */
+@media (max-width: 1024px) {
+  .masonry-gallery,
+  .gallery {
+    column-count:5;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .digilens-container {
+    grid-template-columns: 1fr; /* Stack collection cards */
+    padding: 0 10px;
+  }
+
+  .masonry-gallery,
+  .gallery {
+    column-count: 4;
+    column-gap: 10px;
+  }
+
+  .nav-btn {
+    display: none; /* Hide arrows on mobile, use swipe or tap close */
+  }
+}
+
+@media (max-width: 480px) {
+ 
+
+  .masonry-gallery,
+  .gallery {
+    column-count: 2;
+    column-gap: 10px;
+  }
+
+  
+}
+
+/* 1. CSS for the Tabs Header */
+.tabs-header {
+  display: flex;
+  justify-content: center; /* Centers the tabs horizontally */
+  gap: 30px; /* Space between the tabs */
+  margin-bottom: 20px;
+  width: 100%; /* Ensure full-width container */
+}
+
+/* 2. CSS for individual Tab Buttons */
+.tab-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e6e6e6; /* Default gray color for inactive tabs */
+  cursor: pointer;
+  padding: 10px 0;
+  position: relative; /* Needed for the underline effect */
+  transition: color 0.3s ease;
+}
+
+/* Hover effect for inactive tabs */
+.tab-btn:hover {
+  color: #333;
+}
+
+/* 3. CSS for the ACTIVE State */
+/* This class is added by JS when clicked */
+.tab-btn.active {
+  color: rgb(255, 255, 255);
+}
+
+/* THE UNDERLINE: Creating the thick line using a pseudo-element */
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px; /* Thickness of the underline */
+  background-color: rgb(255, 183, 138);
+  /* Optional: Add a slight animation to the underline appearing */
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 4. CSS for the Content Sections */
+.tab-content {
+  /* By default, hide all content sections */
+  display: none;
+}
+
+/* Only show the section that has the 'active' class */
+.tab-content.active {
+  display: block;
+  /* Optional fade-in effect */
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.gallery-header {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.back-btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 5%;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+}
+
+
+
+/* Hero Section Layout */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 40vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Image Container & Gradient */
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 40vh; /* Occupies top 80% */
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    /* Using a placeholder image that matches the vibe */
+    background-image: url('https://images.unsplash.com/photo-1500634245200-e5245c7574ef?q=80&w=2070&auto=format&fit=crop'); 
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.9);
+}
+
+/* The fade to black at the bottom */
+.gradient-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%; /* Fades start halfway up */
+    background: linear-gradient(to bottom, transparent 0%, #000 100%);
+    z-index: 2;
+}
+
+/* Circular Badge Styling */
+.badge-container {
+    position: absolute;
+    top: 25vh; 
+    right: 15%;
+    z-index: 4;
+}
+
+.badge {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #000; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: spin 12s linear infinite;
+}
+
+.circle-text {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.circle-text span {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    /* UPDATED: Must be half of width (100px / 2 = 50px) */
+    transform-origin: 0 50px; 
+    font-family: 'Roboto Mono', monospace;
+    /* UPDATED: Slightly smaller font to fit the tighter curve */
+    font-size: 10px; 
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Animation for rotation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Bottom Text Content */
+.content {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    padding: 2rem;
+    z-index: 5;
+    margin-top: -50px; 
+}
+
+.content p {
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  
+    .badge-container {
+        right: 5%;
+        top: 25vh;
+    }
+    .badge {
+        /* UPDATED: Reduced from 120px to 80px */
+        width: 80px;
+        height: 80px;
+    }
+    .circle-text span {
+        /* UPDATED: Must be half of width (80px / 2 = 40px) */
+        transform-origin: 0 40px;
+    }
+}
+/* Container Layout */
+/* =========================================
+   Footer Section - Fully Fixed
+   ========================================= */
+
+/* Main Container */
+.footer-section {
+    /* --- Your Specific Typography & Box Settings --- */
+    font-family: 'Silka-Medium', 'Inter', sans-serif; /* Fallback added */
+    font-size: 14px;
+    line-height: 1.25;
+    font-weight: 400;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+    
+    /* Layout & Positioning */
+    position: relative;
+    width: 100%;
+    min-height: 80vh; /* Ensures tall enough canvas */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    overflow: hidden;
+
+    /* --- Your Specific Padding (Merged) --- */
+    /* 180px Top, 80px Bottom */
+    padding: 180px 0 80px 0; 
+}
+
+/* Layer 1: The Background Image */
+.footer-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* High-res photographer image */
+    background-image: url('https://images.unsplash.com/photo-1500634245200-e5245c7574ef?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    
+    /* DESKTOP DEFAULT: Pinned to right (Layout: Text Left | Image Right) */
+    background-position: right center; 
+    z-index: 1;
+}
+
+/* Layer 2: The Gradient Overlay */
+.footer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    
+    /* DESKTOP GRADIENT: Horizontal Fade 
+       Solid black on left (0-35%) -> Fades to transparent on right */
+    background: linear-gradient(
+        90deg, 
+        #000 0%, 
+        #000 35%, 
+        rgba(0,0,0,0.8) 60%, 
+        rgba(0,0,0,0.4) 100%
+    ), linear-gradient(
+                to top, 
+            rgba(0,0,0,0.2) 0%, 
+            rgba(0,0,0,0.6) 50%, 
+            #000 90%
+            );
+}
+
+/* Layer 3: The Content Wrapper */
+.footer-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Pushes content apart so signature is at bottom */
+    justify-content: space-between; 
+    flex-grow: 1;
+}
+
+/* The Main Email Link */
+.footer-email {
+    font-family: 'Inter', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1px;
+    
+    /* Center this element vertically within the available space */
+    margin-top: auto; 
+    margin-bottom: auto;
+    transition: opacity 0.3s;
+}
+
+.footer-email:hover {
+    opacity: 0.8;
+}
+
+/* The Signature Block */
+.footer-signature {
+    text-align: center;
+    margin-top: 50px; /* Space between email and signature */
+}
+
+
+
+.copyright {
+    font-family: 'Inter', sans-serif; /* Or Silka-Medium if you prefer */
+    font-size: 0.8rem;
+    color: #aaa;
+    font-weight: 300;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS (FIXED)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    .footer-section {
+        /* Reduce height and padding slightly for small screens */
+        min-height: 60vh;
+        padding: 100px 0 50px 0;
+    }
+
+    .footer-bg {
+        /* FIX 1: Shift image to show the person */
+        background-position: 65% center; 
+    }
+    
+    .footer-overlay {
+        /* FIX 2: Switch to Vertical Gradient (Top to Bottom) 
+           Top = Transparent (See face) -> Bottom = Black (See text) */
+        background: linear-gradient(
+            to bottom, 
+            rgba(0,0,0,0.2) 0%, 
+            rgba(0,0,0,0.6) 50%, 
+            #000 90%
+        ),
+        linear-gradient(
+                to top, 
+            rgba(0,0,0,0.2) 0%, 
+            rgba(0,0,0,0.6) 50%, 
+            #000 90%
+            );
+    }
+
+    .footer-email {
+        font-size: 1.8rem; /* Smaller font */
+        word-break: break-all; /* Safety for long emails */
+        padding: 0 20px;
+    }
+}
